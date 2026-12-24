@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://mangowebsite-opal.vercel.app/" />
 <meta property="og:image" content="https://mangowebsite-opal.vercel.app/assets/hero-orchard.jpg" />
 <meta property="og:type" content="website" />
-<link rel="icon" href="assets/logo.png" />
+<link rel="icon" href="assets/logo.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@600&display=swap" rel="stylesheet" />
@@ -44,7 +44,7 @@
   /* Logo bar */
   .topbar { position: absolute; top: 20px; left: 32px; right: 32px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .logo { display: flex; align-items: center; gap: 10px; color: var(--white); }
-  .logo img { height: 48px; width: auto; }
+  .logo img { height: 56px; width: auto; background: #fff; border-radius: 12px; padding: 4px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
   .logo-text { display: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
   .topbar-call { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--ink); padding: 8px 16px; border-radius: 9999px; font-weight: 700; font-size: 14px; }
 
@@ -226,7 +226,7 @@
     .hero p.lead { font-size: 16px; line-height: 24px; }
     .hero-bg::after { background: linear-gradient(180deg, rgba(36,90,54,.9), rgba(36,90,54,.8)); }
     .topbar { left: 20px; right: 20px; top: 16px; }
-    .logo img { height: 36px; }
+    .logo img { height: 44px; }
     .topbar-call { padding: 6px 12px; font-size: 13px; }
     .trust-row { flex-direction: column; gap: 8px; padding-top: 12px; }
     .trust-row div { flex: none; }
@@ -303,7 +303,7 @@
   </div>
   <div class="topbar">
     <a class="logo" href="#top" aria-label="Mango Buddyzz home">
-      <img src="assets/logo.png" alt="Mango Buddyzz logo" onerror="this.classList.add('missing')" />
+      <img src="assets/logo.jpg" alt="Mango Buddyzz logo" onerror="this.classList.add('missing')" />
       <span class="logo-text">Mango Buddyzz</span>
     </a>
     <a class="topbar-call" href="tel:8072342492"><span class="icon" style="font-size:18px">call</span>Call</a>
