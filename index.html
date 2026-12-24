@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mango Buddyzz – Fresh Mangoes, Naturally!</title>
+<meta property="og:title" content="Mango Buddyzz – Fresh Mangoes, Naturally!" />
+<meta property="og:description" content="Visit our mango farm, choose your favourite mangoes, and take them home directly from us." />
+<meta property="og:url" content="https://mangowebsite-opal.vercel.app/" />
+<meta property="og:image" content="https://mangowebsite-opal.vercel.app/assets/hero-orchard.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@600&display=swap" rel="stylesheet" />
@@ -27,13 +33,20 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; -webkit-text-size-adjust: 100%; }
   img { display: block; max-width: 100%; }
   a { text-decoration: none; color: inherit; }
   h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--heading); }
   .icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; vertical-align: middle; user-select: none; }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
   section { padding: 96px 0; }
+
+  /* Logo bar */
+  .topbar { position: absolute; top: 20px; left: 32px; right: 32px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--white); }
+  .logo img { height: 48px; width: auto; }
+  .logo-text { display: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
+  .topbar-call { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--ink); padding: 8px 16px; border-radius: 9999px; font-weight: 700; font-size: 14px; }
 
   /* Pills and buttons */
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px; border-radius: 9999px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink); background: var(--light-yellow); }
@@ -46,7 +59,7 @@
   .section-head p { font-size: 18px; line-height: 28px; }
 
   /* 1. Hero */
-  .hero { position: relative; background: var(--green); color: var(--white); min-height: 663px; display: flex; align-items: center; overflow: hidden; padding: 96px 0; }
+  .hero { position: relative; background: var(--green); color: var(--white); min-height: 663px; display: flex; align-items: center; overflow: hidden; padding: 128px 0 96px; }
   .hero-bg { position: absolute; inset: 0; z-index: 0; }
   .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
   .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36,90,54,.95) 0%, rgba(36,90,54,.6) 60%, rgba(36,90,54,.45) 100%); }
@@ -79,8 +92,6 @@
   .varieties { background: var(--sand); }
   .variety-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 24px; }
   .variety-card { grid-column: span 2; background: var(--white); border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
-  .variety-card.wide-left { grid-column: 1 / span 2; }
-  .variety-card.center-bottom { grid-column: auto; }
   .variety-img { background: var(--cream); height: 224px; overflow: hidden; }
   .variety-img img { width: 100%; height: 100%; object-fit: cover; }
   .variety-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
@@ -187,7 +198,7 @@
   .info-item { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 20px; display: flex; gap: 16px; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
   .info-icon { width: 44px; height: 44px; border-radius: 16px; background: var(--leaf-bg); color: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .info-item small { display: block; font-size: 12px; letter-spacing: .5px; font-weight: 600; text-transform: uppercase; color: var(--brown); }
-  .info-item a, .info-item span.val { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: var(--heading); word-break: break-all; }
+  .info-item a { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: var(--heading); word-break: break-all; }
   .contact-right { background: var(--white); border: 1px solid var(--border); border-radius: 32px; padding: 33px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.08); }
   .contact-right h3 { color: var(--green); font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: 4px; }
   .contact-right > p { font-size: 15px; margin-bottom: 20px; }
@@ -197,31 +208,90 @@
   footer { background: var(--green-dark); color: rgba(255,255,255,.75); padding: 32px 0; text-align: center; font-size: 14px; }
   footer strong { color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; }
 
-  /* Responsive */
+  /* Responsive: tablet */
   @media (max-width: 1024px) {
     .about-text, .about-photos, .fig-large, .fig-right, .offer-copy, .offer-img { grid-column: 1 / -1; }
     .fig-row { grid-column: span 6; }
     .variety-card { grid-column: span 3; }
-    .variety-card.wide-left { grid-column: span 3; }
     .timeline { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .contact-grid { grid-template-columns: 1fr; }
   }
+
+  /* Responsive: phone */
   @media (max-width: 720px) {
-    section { padding: 64px 0; }
-    .hero h1 { font-size: 40px; line-height: 48px; }
-    .hero-inner { margin-left: 0; }
+    section { padding: 48px 0; }
+    .hero { min-height: auto; padding: 96px 0 40px; }
+    .hero-inner { margin-left: 0; gap: 16px; }
+    .hero h1 { font-size: 34px; line-height: 42px; }
+    .hero p.lead { font-size: 16px; line-height: 24px; }
     .hero-bg::after { background: linear-gradient(180deg, rgba(36,90,54,.9), rgba(36,90,54,.8)); }
-    .section-head h2, .about-text h2, .faq h2, .offer-copy h2, .contact-left h2 { font-size: 30px; line-height: 38px; }
+    .topbar { left: 20px; right: 20px; top: 16px; }
+    .logo img { height: 36px; }
+    .topbar-call { padding: 6px 12px; font-size: 13px; }
+    .trust-row { flex-direction: column; gap: 8px; padding-top: 12px; }
+    .trust-row div { flex: none; }
+    .btn { padding: 14px 24px; font-size: 14px; }
+    .cta-row { gap: 12px; }
+    .section-head { margin-bottom: 24px; gap: 12px; }
+    .section-head h2, .about-text h2, .faq h2, .offer-copy h2, .contact-left h2 { font-size: 28px; line-height: 36px; }
+    .section-head p { font-size: 16px; line-height: 24px; }
+    .about-grid { gap: 24px; }
+    .about-text { gap: 16px; }
+    .about-text p, .offer-copy p, .contact-left > p { font-size: 15px; line-height: 24px; }
+    .feature-grid, .form-grid { grid-template-columns: 1fr; }
+    .feature { padding: 18px; box-shadow: none; }
+    .photo-frame { box-shadow: none; border-radius: 20px; }
+    .photo-overlap { position: static; width: 100%; margin-top: 12px; box-shadow: none; border-radius: 20px; }
+    .about-photos { padding-bottom: 0; }
     .about-grid, .variety-grid, .gallery-grid, .timeline { grid-template-columns: 1fr; }
     .about-text, .about-photos, .variety-card, .fig-large, .fig-right, .fig-row, .offer-copy, .offer-img, .variety-card.wide-left { grid-column: 1 / -1; }
-    .offer-copy { padding: 32px; }
-    .feature-grid, .form-grid { grid-template-columns: 1fr; }
-    .photo-overlap { position: static; width: 100%; margin-top: 16px; }
-    .about-photos { padding-bottom: 0; }
+    .variety-card { box-shadow: none; }
+    .variety-grid { gap: 16px; }
+    .variety-img { height: 200px; }
+    .variety-body { padding: 18px; gap: 12px; }
+    .varieties-cta { padding: 20px; margin-top: 16px; box-shadow: none; }
+    .varieties-cta h3 { font-size: 22px; line-height: 30px; }
+    .varieties-cta p { font-size: 16px; line-height: 24px; }
+    .gallery-grid { gap: 12px; }
+    .fig-large .fig-img, .fig-right .fig-img { height: 220px; }
+    .fig-row .fig-img { height: 200px; }
+    .figure { box-shadow: none; border-radius: 20px; }
+    .figure figcaption { padding: 12px; }
+    .figure figcaption strong { font-size: 16px; }
+    .gallery-note { font-size: 11px; }
+    .offer-card { box-shadow: none; }
+    .offer-copy { padding: 24px; }
+    .offer-img { min-height: 220px; }
+    .offer-img img { min-height: 220px; }
+    .timeline { gap: 16px; }
+    .step { padding: 18px; gap: 12px; box-shadow: none; border-radius: 24px; }
+    .step .photo-small { height: 160px; }
+    .step-note { font-size: 13px; }
+    .journey { gap: 4px; }
+    .journey span.step-pill { font-size: 11px; padding: 3px 6px; }
+    .form-card, .contact-right { padding: 20px; box-shadow: none; border-radius: 24px; }
+    .form-card h3 { font-size: 22px; line-height: 30px; }
+    .form-actions { margin-top: 16px; }
+    .varieties-cta, .banner { border-radius: 24px; }
+    .banner { margin-top: 24px; padding: 24px; }
+    .banner h2 { font-size: 26px; line-height: 34px; }
+    .banner p { font-size: 16px; line-height: 24px; }
+    .banner-actions { flex-direction: column; width: 100%; }
+    .banner-actions .btn { width: 100%; }
+    .faq-wrap { padding: 0 20px; gap: 20px; }
+    .faq-list { gap: 12px; }
+    details.qa summary { padding: 16px; font-size: 16px; }
+    details.qa .answer { padding: 0 16px 16px; font-size: 15px; line-height: 24px; }
+    .info-item { padding: 14px; box-shadow: none; }
+    .info-icon { width: 38px; height: 38px; }
+    .contact-grid { gap: 20px; }
+    .info-list { gap: 12px; }
     .wrap { padding: 0 20px; }
-    .faq-wrap { padding: 0 20px; }
-    .trust-row { flex-direction: column; }
   }
+
+  /* Logo fallback when the logo file is missing */
+  .logo img.missing { display: none; }
+  .logo img.missing + .logo-text { display: inline; }
 </style>
 </head>
 <body>
@@ -229,7 +299,14 @@
 <!-- 1. HERO -->
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="assets/hero-orchard.jpg" alt="Ripe golden-yellow mangoes hanging from lush green mango trees in the Mango Buddyzz orchard" />
+    <img src="assets/hero-orchard.jpg" alt="" fetchpriority="high" />
+  </div>
+  <div class="topbar">
+    <a class="logo" href="#top" aria-label="Mango Buddyzz home">
+      <img src="assets/logo.png" alt="Mango Buddyzz logo" onerror="this.classList.add('missing')" />
+      <span class="logo-text">Mango Buddyzz</span>
+    </a>
+    <a class="topbar-call" href="tel:8072342492"><span class="icon" style="font-size:18px">call</span>Call</a>
   </div>
   <div class="hero-inner">
     <span class="pill"><span class="icon" style="font-size:18px">eco</span>Fresh from our farm</span>
@@ -252,9 +329,9 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="about-photos">
-        <div class="photo-frame"><img src="assets/about-farm-rows.jpg" alt="Sunlit rows of lush green mango trees at Mango Buddyzz farm" /></div>
+        <div class="photo-frame"><img src="assets/about-farm-rows.jpg" alt="Sunlit rows of lush green mango trees at Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="photo-overlap">
-          <div class="photo-frame"><img src="assets/about-basket.jpg" alt="Woven cane basket filled with freshly harvested ripe golden mangoes" /></div>
+          <div class="photo-frame"><img src="assets/about-basket.jpg" alt="Woven cane basket filled with freshly harvested ripe golden mangoes" loading="lazy" decoding="async" /></div>
         </div>
       </div>
       <div class="about-text">
@@ -307,7 +384,7 @@
 
     <div class="variety-grid">
       <article class="variety-card">
-        <div class="variety-img"><img src="assets/variety-javari.jpg" alt="Fresh Javari Mango (ஜவாரி மாம்பழம்) from Mango Buddyzz farm" /></div>
+        <div class="variety-img"><img src="assets/variety-javari.jpg" alt="Fresh Javari Mango (ஜவாரி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Javari Mango</h3>
           <span class="variety-tamil">ஜவாரி மாம்பழம்</span>
@@ -316,7 +393,7 @@
         </div>
       </article>
       <article class="variety-card">
-        <div class="variety-img"><img src="assets/variety-muku.jpg" alt="Fresh Muku Mango (முக்கு மாம்பழம்) from Mango Buddyzz farm" /></div>
+        <div class="variety-img"><img src="assets/variety-muku.jpg" alt="Fresh Muku Mango (முக்கு மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Muku Mango</h3>
           <span class="variety-tamil">முக்கு மாம்பழம்</span>
@@ -325,7 +402,7 @@
         </div>
       </article>
       <article class="variety-card">
-        <div class="variety-img"><img src="assets/variety-banganapalli.jpg" alt="Fresh Banganapalli Mango (பங்கனப்பள்ளி மாம்பழம்) from Mango Buddyzz farm" /></div>
+        <div class="variety-img"><img src="assets/variety-banganapalli.jpg" alt="Fresh Banganapalli Mango (பங்கனப்பள்ளி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Banganapalli Mango</h3>
           <span class="variety-tamil">பங்கனப்பள்ளி மாம்பழம்</span>
@@ -334,7 +411,7 @@
         </div>
       </article>
       <article class="variety-card" style="grid-column: 2 / span 2;">
-        <div class="variety-img"><img src="assets/variety-senthoora.jpg" alt="Fresh Senthoora Mango (செந்தூரா மாம்பழம்) from Mango Buddyzz farm" /></div>
+        <div class="variety-img"><img src="assets/variety-senthoora.jpg" alt="Fresh Senthoora Mango (செந்தூரா மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Senthoora Mango</h3>
           <span class="variety-tamil">செந்தூரா மாம்பழம்</span>
@@ -343,7 +420,7 @@
         </div>
       </article>
       <article class="variety-card" style="grid-column: 4 / span 2;">
-        <div class="variety-img"><img src="assets/variety-rumani.jpg" alt="Fresh Rumani Mango (ருமானி மாம்பழம்) from Mango Buddyzz farm" /></div>
+        <div class="variety-img"><img src="assets/variety-rumani.jpg" alt="Fresh Rumani Mango (ருமானி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Rumani Mango</h3>
           <span class="variety-tamil">ருமானி மாம்பழம்</span>
@@ -372,23 +449,23 @@
 
     <div class="gallery-grid">
       <figure class="figure fig-large">
-        <div class="fig-img"><img src="assets/gallery-tree.jpg" alt="Lush green mango tree filled with mangoes ready to ripen in the Mango Buddyzz orchard" style="height:100%;width:100%;object-fit:cover" /></div>
+        <div class="fig-img"><img src="assets/gallery-tree.jpg" alt="Lush green mango tree filled with mangoes ready to ripen in the Mango Buddyzz orchard" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
         <figcaption><strong>Mango Trees Filled with Ripe Mangoes</strong><span class="tag">ORCHARD PREVIEW</span></figcaption>
       </figure>
       <figure class="figure fig-right">
-        <div class="fig-img"><img src="assets/gallery-branches.jpg" alt="Fresh mangoes growing naturally on green branches" style="height:100%;width:100%;object-fit:cover" /></div>
+        <div class="fig-img"><img src="assets/gallery-branches.jpg" alt="Fresh mangoes growing naturally on green branches" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
         <figcaption><strong>Fresh Mangoes on Branches</strong><span class="tag">ORCHARD PREVIEW</span></figcaption>
       </figure>
       <figure class="figure fig-row">
-        <div class="fig-img"><img src="assets/gallery-harvest.jpg" alt="Hand-picking ripe mangoes during harvest" style="height:100%;width:100%;object-fit:cover" /></div>
+        <div class="fig-img"><img src="assets/gallery-harvest.jpg" alt="Hand-picking ripe mangoes during harvest" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
         <figcaption class="plain"><strong>Mango Harvesting</strong></figcaption>
       </figure>
       <figure class="figure fig-row">
-        <div class="fig-img"><img src="assets/gallery-baskets.jpg" alt="Traditional bamboo baskets overflowing with perfectly ripe golden-yellow Indian mangoes" style="height:100%;width:100%;object-fit:cover" /></div>
+        <div class="fig-img"><img src="assets/gallery-baskets.jpg" alt="Traditional bamboo baskets overflowing with perfectly ripe golden-yellow Indian mangoes" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
         <figcaption class="plain"><strong>Freshly Picked Mango Baskets</strong></figcaption>
       </figure>
       <figure class="figure fig-row">
-        <div class="fig-img"><img src="assets/about-farm-rows.jpg" alt="Beautiful green mango farm surroundings" style="height:100%;width:100%;object-fit:cover" /></div>
+        <div class="fig-img"><img src="assets/about-farm-rows.jpg" alt="Beautiful green mango farm surroundings" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
         <figcaption class="plain"><strong>Green Farm Surroundings</strong></figcaption>
       </figure>
     </div>
@@ -419,7 +496,7 @@
         </div>
       </div>
       <div class="offer-img">
-        <img src="assets/offer-table.jpg" alt="Freshly picked ripe golden mangoes arranged on a wooden farm table" />
+        <img src="assets/offer-table.jpg" alt="Freshly picked ripe golden mangoes arranged on a wooden farm table" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
@@ -484,14 +561,14 @@
 
       <article class="step">
         <div class="step-top"><span class="step-num">STEP 05</span><span class="step-icon"><span class="icon">park</span></span></div>
-        <div class="photo-small"><img src="assets/about-farm-rows.jpg" alt="Lush green mango trees at Mango Buddyzz farm" /></div>
+        <div class="photo-small"><img src="assets/about-farm-rows.jpg" alt="Lush green mango trees at Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <h3>Visit our mango farm</h3>
         <p>Come experience the freshness of our mango farm and explore the mangoes growing right here!</p>
       </article>
 
       <article class="step">
         <div class="step-top"><span class="step-num">STEP 06</span><span class="step-icon"><span class="icon">touch_app</span></span></div>
-        <div class="photo-small"><img src="assets/step-06-selection.jpg" alt="Freshly harvested mangoes ready for selection at the farm" /></div>
+        <div class="photo-small"><img src="assets/step-06-selection.jpg" alt="Freshly harvested mangoes ready for selection at the farm" loading="lazy" decoding="async" /></div>
         <h3>Choose your favourite mangoes</h3>
         <p>Explore the freshly harvested mango varieties at the farm, pick your favourites, and choose the quantity you want.</p>
       </article>
@@ -505,7 +582,7 @@
 
       <article class="step">
         <div class="step-top"><span class="step-num">STEP 08</span><span class="step-icon"><span class="icon">shopping_basket</span></span></div>
-        <div class="photo-small"><img src="assets/step-08-basket.jpg" alt="Basket filled with fresh ripe mangoes to take home" /></div>
+        <div class="photo-small"><img src="assets/step-08-basket.jpg" alt="Basket filled with fresh ripe mangoes to take home" loading="lazy" decoding="async" /></div>
         <h3>Take home &amp; enjoy!</h3>
         <p>Take your freshly picked mangoes home and enjoy the authentic farm taste with your family and friends!</p>
       </article>
