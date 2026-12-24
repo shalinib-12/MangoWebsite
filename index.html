@@ -90,8 +90,13 @@
 
   /* 3. Varieties */
   .varieties { background: var(--sand); }
-  .variety-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 24px; }
-  .variety-card { grid-column: span 2; background: var(--white); border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+  .carousel-wrap { position: relative; }
+  .variety-grid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 8px 4px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .variety-grid::-webkit-scrollbar { display: none; }
+  .car-btn { position: absolute; top: 40%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,.15); color: var(--green); font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .car-btn.prev { left: -14px; }
+  .car-btn.next { right: -14px; }
+  .variety-card { flex: 0 0 300px; scroll-snap-align: start; background: var(--white); border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
   .variety-img { background: var(--cream); height: 224px; overflow: hidden; }
   .variety-img img { width: 100%; height: 100%; object-fit: cover; }
   .variety-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
@@ -245,7 +250,8 @@
     .about-photos { padding-bottom: 0; }
     .about-grid, .variety-grid, .gallery-grid, .timeline { grid-template-columns: 1fr; }
     .about-text, .about-photos, .variety-card, .fig-large, .fig-right, .fig-row, .offer-copy, .offer-img, .variety-card.wide-left { grid-column: 1 / -1; }
-    .variety-card { box-shadow: none; }
+    .variety-card { box-shadow: none; flex: 0 0 82%; }
+    .car-btn { display: none; }
     .variety-grid { gap: 16px; }
     .variety-img { height: 200px; }
     .variety-body { padding: 18px; gap: 12px; }
@@ -382,7 +388,9 @@
       <p>Explore the delicious mango varieties available at Mango Buddyzz. Every variety has its own unique appearance, flavour, and charm. Discover your favourites and visit our farm to choose them fresh!</p>
     </div>
 
-    <div class="variety-grid">
+    <div class="carousel-wrap">
+    <button class="car-btn prev" aria-label="Previous variety" onclick="document.getElementById('varietyTrack').scrollBy({left:-320,behavior:'smooth'})">&#8249;</button>
+    <div class="variety-grid" id="varietyTrack">
       <article class="variety-card">
         <div class="variety-img"><img src="assets/variety-javari.jpg" alt="Fresh Javari Mango (ஜவாரி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
@@ -410,7 +418,7 @@
           <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety-card" style="grid-column: 2 / span 2;">
+      <article class="variety-card">
         <div class="variety-img"><img src="assets/variety-senthoora.jpg" alt="Fresh Senthoora Mango (செந்தூரா மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Senthoora Mango</h3>
@@ -419,7 +427,7 @@
           <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety-card" style="grid-column: 4 / span 2;">
+      <article class="variety-card">
         <div class="variety-img"><img src="assets/variety-rumani.jpg" alt="Fresh Rumani Mango (ருமானி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <div class="variety-body">
           <h3>Rumani Mango</h3>
@@ -428,6 +436,16 @@
           <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-himathi.jpg" alt="Fresh Himathi Mango from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Himathi Mango</h3>
+          <p>Enjoy the sweet, rich taste of Himathi mangoes, a farm favourite each season.</p>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
+        </div>
+      </article>
+    </div>
+    <button class="car-btn next" aria-label="Next variety" onclick="document.getElementById('varietyTrack').scrollBy({left:320,behavior:'smooth'})">&#8250;</button>
     </div>
 
     <div class="varieties-cta">
@@ -778,6 +796,8 @@
   function showError(form) {
     setMessage(form, "Something went wrong. Please call 8072342492.", false);
   }
+
+  // Varieties carousel: swipe on phones, arrows on desktop (arrows are hidden on phones)
 
   document.querySelectorAll("form.lead-form").forEach((form) => {
     form.addEventListener("submit", (e) => {
