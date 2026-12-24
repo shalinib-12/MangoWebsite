@@ -1,568 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mango Buddyzz – Fresh Mangoes from Our Farm</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mango Buddyzz – Fresh Mangoes, Naturally!</title>
+<meta property="og:title" content="Mango Buddyzz – Fresh Mangoes, Naturally!" />
+<meta property="og:description" content="Visit our mango farm, choose your favourite mangoes, and take them home directly from us." />
+<meta property="og:url" content="https://mangowebsite-opal.vercel.app/" />
+<meta property="og:image" content="https://mangowebsite-opal.vercel.app/assets/hero-orchard.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 <style>
-  :root{
-    --green:#245a36; --yellow:#f5b82e; --cream:#fff9ec; --beige:#f6f0e3;
-    --ink:#1d1c14; --text:#49473e; --brown:#75451e; --dark:#261900;
-    --line:#e8e2d5; --peach:#ffefd6; --sage:#ebf3e8; --shadow:0 1px 2px rgba(0,0,0,.06);
-    --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+  :root {
+    --green: #245a36;
+    --green-dark: #1d1c14;
+    --yellow: #f5b82e;
+    --cream: #fff9ec;
+    --sand: #f6f0e3;
+    --light-yellow: #ffefd6;
+    --text: #49473e;
+    --heading: #1d1c14;
+    --brown: #75451e;
+    --ink: #261900;
+    --border: #e8e2d5;
+    --leaf-bg: #ebf3e8;
+    --white: #ffffff;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'DM Sans',system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.2}
-  img{display:block;max-width:100%}
-  a{color:inherit}
-  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
-  section{padding:96px 0}
 
-  /* Icons (inline SVG sprite) */
-  .ic{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--heading); }
+  .icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; vertical-align: middle; user-select: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 96px 0; }
 
-  /* Shared components */
-  .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 16px;border-radius:999px;background:var(--peach);color:var(--dark);font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
-  .eyebrow .ic{width:18px;height:18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:999px;background:var(--yellow);color:var(--dark);font-family:inherit;font-weight:700;font-size:15px;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 8px rgba(0,0,0,.12)}
-  .btn:disabled{opacity:.6;cursor:wait}
-  .btn .ic{width:24px;height:24px}
-  .btn-white{background:#fff;color:var(--green)}
-  .btn-green{background:var(--green);color:#fff}
-  .btn-small{padding:8px 24px;font-size:14px;text-transform:none;letter-spacing:.25px;font-weight:600;gap:4px}
-  .btn-small .ic{width:18px;height:18px}
-  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .frame{position:relative;overflow:hidden;background:linear-gradient(135deg,#9bbf86,#3f6b3d)}
-  .sec-head{text-align:center;max-width:672px;margin:0 auto 32px;display:grid;gap:16px;justify-items:center}
-  .sec-head h2,.split h2,.offer h2,.faq h2,.contact h2{color:var(--green);font-size:clamp(28px,3.4vw,40px);letter-spacing:-.5px}
-  .sec-head p{font-size:18px}
+  /* Logo bar */
+  .topbar { position: absolute; top: 20px; left: 32px; right: 32px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--white); }
+  .logo img { height: 56px; width: auto; background: #fff; border-radius: 12px; padding: 4px 8px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .logo-text { display: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; color: var(--white); }
+  .topbar-call { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--ink); padding: 8px 16px; border-radius: 9999px; font-weight: 700; font-size: 14px; }
 
-  /* 4. Hero */
-  .hero{position:relative;min-height:663px;display:flex;align-items:center;color:#fff;background:var(--green);overflow:hidden}
-  .hero .photo{z-index:0}
-  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(36,90,54,.96) 0%,rgba(36,90,54,.8) 45%,rgba(36,90,54,.45) 100%)}
-  .hero .wrap{position:relative;z-index:2;width:100%}
-  .hero-content{max-width:672px;display:grid;gap:24px;padding:96px 0}
-  .hero .eyebrow{justify-self:start}
-  .hero h1{color:#fff;font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-1px;line-height:1.15}
-  .hero p.lead{font-size:18px;color:#fff;max-width:800px}
-  .cta-row{display:flex;gap:16px;flex-wrap:wrap;padding-top:4px}
-  .trust{display:flex;flex-wrap:wrap;gap:16px;padding-top:17px;border-top:1px solid rgba(255,255,255,.2)}
-  .trust span{flex:1 1 180px;display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.25px}
-  .trust .ic{color:var(--yellow)}
+  /* Pills and buttons */
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px; border-radius: 9999px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--ink); background: var(--light-yellow); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; border-radius: 9999px; font-weight: 700; font-size: 15px; letter-spacing: 0.25px; text-transform: uppercase; background: var(--yellow); color: var(--ink); box-shadow: 0 1px 1px rgba(0,0,0,.05); border: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+  .btn-white { background: var(--white); color: var(--green); }
+  .btn-small { padding: 8px 24px; font-size: 14px; text-transform: none; letter-spacing: 0.25px; font-weight: 600; }
+  .section-head { text-align: center; max-width: 672px; margin: 0 auto 32px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .section-head h2 { font-size: 40px; letter-spacing: -0.5px; line-height: 48px; color: var(--green); font-weight: 700; }
+  .section-head p { font-size: 18px; line-height: 28px; }
 
-  /* 5. About */
-  .about{background:var(--cream)}
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .about-copy{display:grid;gap:16px}
-  .about-copy h2{margin-bottom:0}
-  .about-copy p{font-size:16px;line-height:26px}
-  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:var(--shadow)}
-  .card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .icon-box{width:40px;height:40px;border-radius:16px;display:grid;place-items:center;flex-shrink:0}
-  .icon-box .ic{width:24px;height:24px}
-  .card h3{font-size:18px;font-weight:600}
-  .card p{font-size:16px}
-  .collage{position:relative;padding-bottom:48px}
-  .collage .main{aspect-ratio:4/3;border:1px solid var(--line);border-radius:32px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
-  .collage .inset{position:absolute;right:24px;bottom:0;width:256px;aspect-ratio:1;border:4px solid #fff;border-radius:24px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);background:linear-gradient(135deg,#f5b82e,#a86a1d)}
-  .collage .inset .photo{border-radius:20px}
+  /* 1. Hero */
+  .hero { position: relative; background: var(--green); color: var(--white); min-height: 663px; display: flex; align-items: center; overflow: hidden; padding: 128px 0 96px; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(36,90,54,.95) 0%, rgba(36,90,54,.6) 60%, rgba(36,90,54,.45) 100%); }
+  .hero-inner { position: relative; z-index: 1; max-width: 672px; margin-left: 32px; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { color: var(--white); font-size: 56px; line-height: 64px; letter-spacing: -1px; font-weight: 800; }
+  .hero p.lead { font-size: 18px; line-height: 28px; color: var(--white); }
+  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .trust-row { display: flex; gap: 16px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 17px; flex-wrap: wrap; }
+  .trust-row div { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; font-weight: 600; font-size: 14px; color: var(--white); }
 
-  /* 6. Our Mango Varieties */
-  .varieties{background:var(--beige)}
-  .variety-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
-  .variety{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .variety:nth-child(4){grid-column:2 / span 2}
-  .variety:nth-child(5){grid-column:4 / span 2}
-  .variety .thumb{height:224px;background:var(--cream)}
-  .variety .body{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1}
-  .variety h3{color:var(--green);font-size:20px;font-weight:700}
-  .variety .tamil{font-family:'Noto Sans Tamil',sans-serif;color:var(--brown);font-size:14px;font-weight:600;letter-spacing:.25px;margin-top:4px}
-  .variety p{font-size:16px}
-  .variety .btn{align-self:flex-start;margin-top:auto}
-  .varieties-cta{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:32px;padding:33px;text-align:center;display:grid;gap:16px;justify-items:center;box-shadow:var(--shadow)}
-  .varieties-cta h3{color:var(--green);font-size:28px;letter-spacing:-.25px}
-  .varieties-cta small{font-size:12px;letter-spacing:.5px;font-weight:600}
+  /* 2. About */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 48px; align-items: center; }
+  .about-text { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .about-text h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.5px; color: var(--green); font-weight: 700; }
+  .about-text p { font-size: 16px; line-height: 26px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .feature { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 25px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: flex; flex-direction: column; gap: 12px; }
+  .feature-head { display: flex; align-items: center; gap: 8px; }
+  .feature-icon { width: 40px; height: 40px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feature h3 { font-size: 18px; line-height: 26px; font-weight: 600; }
+  .feature p { font-size: 16px; line-height: 26px; }
+  .about-photos { grid-column: 1 / span 6; position: relative; padding-bottom: 48px; }
+  .photo-frame { border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); aspect-ratio: 4/3; }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-overlap { position: absolute; right: 24px; bottom: 0; width: 256px; background: var(--white); border: 4px solid var(--white); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1); padding: 4px; }
+  .photo-overlap .photo-frame { border: none; border-radius: 20px; aspect-ratio: 1/1; box-shadow: none; }
 
-  /* 7. Farm Experience / Gallery */
-  .gallery{background:var(--cream)}
-  .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:32px}
-  .figure{background:#fff;border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .figure .frame{height:256px}
-  .figure.lg .frame,.figure.md .frame{height:384px}
-  .figure figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:18px;color:var(--ink)}
-  .figure figcaption small{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.5px;color:var(--text);font-weight:600;white-space:nowrap}
-  .b-lg{grid-column:span 7}
-  .b-md{grid-column:span 5}
-  .b-sm{grid-column:span 4}
-  .gallery-cta{display:grid;justify-items:center;gap:8px;margin-top:32px}
-  .gallery-cta small{font-size:12px;letter-spacing:.5px;font-weight:600}
+  /* 3. Varieties */
+  .varieties { background: var(--sand); }
+  .carousel-wrap { position: relative; }
+  .variety-grid { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 8px 4px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .variety-grid::-webkit-scrollbar { display: none; }
+  .car-btn { position: absolute; top: 40%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,.15); color: var(--green); font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .car-btn.prev { left: -14px; }
+  .car-btn.next { right: -14px; }
+  .variety-card { flex: 0 0 300px; scroll-snap-align: start; background: var(--white); border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+  .variety-img { background: var(--cream); height: 224px; overflow: hidden; }
+  .variety-img img { width: 100%; height: 100%; object-fit: cover; }
+  .variety-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .variety-body h3 { color: var(--green); font-size: 20px; line-height: 28px; font-weight: 700; }
+  .variety-tamil { font-family: 'Noto Sans Tamil', sans-serif; font-weight: 600; color: var(--brown); font-size: 14px; letter-spacing: .25px; }
+  .variety-body p { font-size: 16px; line-height: 26px; }
+  .variety-body .btn { align-self: flex-start; }
+  .varieties-cta { margin-top: 24px; background: var(--white); border: 1px solid var(--border); border-radius: 32px; padding: 33px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .varieties-cta h3 { color: var(--green); font-size: 28px; line-height: 36px; font-weight: 700; }
+  .varieties-cta p { font-size: 18px; line-height: 28px; }
+  .small-note { font-size: 12px; letter-spacing: .5px; text-align: center; font-weight: 600; color: var(--text); }
 
-  /* 8. First Purchase Discount */
-  .offer-wrap{padding-top:96px;padding-bottom:96px;background:var(--cream)}
-  .offer{display:grid;grid-template-columns:7fr 5fr;background:var(--green);border-radius:32px;overflow:hidden;box-shadow:var(--shadow-lg)}
-  .offer-copy{padding:48px;display:flex;flex-direction:column;gap:24px;justify-content:center}
-  .offer h2{color:#fff}
-  .offer p{color:#fff;font-size:18px}
-  .offer ul{list-style:none;display:grid;gap:8px}
-  .offer li{display:flex;align-items:center;gap:8px;color:#fff;font-size:16px}
-  .offer li .ic{color:var(--yellow);width:24px;height:24px}
-  .offer .pill-yellow{display:inline-flex;align-items:center;gap:4px;padding:4px 16px;border-radius:999px;background:var(--yellow);color:var(--dark);font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;justify-self:start}
-  .offer .pill-yellow .ic{width:18px;height:18px}
-  .offer .note{font-size:12px;letter-spacing:.5px;color:var(--peach);font-weight:600}
-  .offer-img{position:relative;min-height:540px}
+  /* 4. Gallery */
+  .gallery { background: var(--cream); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 16px; }
+  .figure { background: var(--white); border: 1px solid var(--border); border-radius: 32px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05); display: flex; flex-direction: column; }
+  .figure .fig-img { overflow: hidden; }
+  .figure .fig-img img { width: 100%; height: 100%; object-fit: cover; }
+  .figure figcaption { display: flex; align-items: center; justify-content: space-between; padding: 16px; gap: 8px; }
+  .figure figcaption strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; color: var(--heading); font-weight: 600; }
+  .figure figcaption span.tag { font-size: 12px; letter-spacing: .5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .fig-large { grid-column: 1 / span 7; }
+  .fig-large .fig-img { height: 384px; }
+  .fig-right { grid-column: 8 / span 5; }
+  .fig-right .fig-img { height: 384px; }
+  .fig-row { grid-column: span 4; }
+  .fig-row .fig-img { height: 256px; }
+  .fig-row figcaption.plain { padding: 15.5px 16px 17.5px; display: block; }
+  .gallery-note { text-align: center; font-size: 12px; letter-spacing: .5px; font-weight: 600; margin-top: 8px; }
+  .gallery-cta { display: flex; justify-content: center; margin-top: 8px; }
 
-  /* 9. Customer Purchase Flow */
-  .flow{background:var(--beige)}
-  .journey{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:center;margin-top:16px}
-  .journey .pill{padding:4px 8px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.5px;color:#fff;background:var(--green)}
-  .journey .pill.last{background:var(--yellow);color:var(--dark)}
-  .journey .arrow{width:14px;height:14px;color:var(--brown)}
-  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
-  .step{background:#fff;border:1px solid var(--line);border-radius:32px;padding:25px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-  .step-top{display:flex;justify-content:space-between;align-items:center}
-  .pill{padding:4px 8px;border-radius:999px;background:var(--peach);color:var(--dark);font-size:12px;font-weight:600;letter-spacing:.5px}
-  .icon-circle{width:40px;height:40px;border-radius:24px;display:grid;place-items:center;flex-shrink:0}
-  .icon-circle .ic{width:24px;height:24px}
-  .step h3{color:var(--green);font-size:18px;font-weight:600;text-transform:uppercase}
-  .step p{font-size:16px}
-  .step ul{list-style:none;display:grid;gap:4px}
-  .step li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.5px}
-  .step li::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--yellow);flex-shrink:0}
-  .step .photo-box{height:144px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--cream)}
-  .step .note{background:var(--sage);border-radius:24px;padding:8px;font-size:12px;font-weight:600;color:#00210d;letter-spacing:.5px;line-height:1.4}
-  .step .note.warm{background:var(--cream);border:1px solid var(--line);color:var(--text)}
-  .step .foot{margin-top:auto}
-  .step .btn{width:100%}
-  .step .link-row{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-size:14px;font-weight:600;letter-spacing:.25px;text-decoration:none}
-  .step .link-row .ic{width:18px;height:18px}
-  .step .check{color:#78a64a;width:16px;height:16px}
-  .step .check-list{list-style:none;display:grid;gap:4px}
-  .step .check-list li{display:flex;align-items:flex-start;gap:6px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--text)}
-  .step .check-list li::before{content:none}
+  /* 5. First purchase offer */
+  .offer { background: var(--cream); }
+  .offer-card { background: var(--green); color: var(--white); border-radius: 32px; overflow: hidden; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+  .offer-copy { grid-column: 1 / span 7; padding: 48px; display: flex; flex-direction: column; gap: 24px; justify-content: center; }
+  .offer-copy h2 { color: var(--white); font-size: 40px; line-height: 48px; letter-spacing: -0.5px; font-weight: 700; }
+  .offer-copy p { font-size: 18px; line-height: 28px; color: var(--white); }
+  .offer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .offer-list li { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 26px; }
+  .offer-copy .fine { font-size: 12px; letter-spacing: .5px; color: var(--light-yellow); font-weight: 600; }
+  .offer-img { grid-column: 8 / span 5; min-height: 280px; }
+  .offer-img img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Visit registration form */
-  .form-card{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:32px;padding:33px;box-shadow:var(--shadow-lg);max-width:768px;margin-left:auto;margin-right:auto;display:grid;gap:24px}
-  .form-head{display:grid;gap:4px;justify-items:center;text-align:center}
-  .form-head .eyebrow{font-size:12px;color:var(--brown);background:none;padding:0}
-  .form-head h3{color:var(--green);font-size:28px;letter-spacing:-.25px}
-  .form-head p{font-size:16px}
-  form{display:grid;gap:16px}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .field{display:grid;gap:4px;align-content:start}
-  .field.full{grid-column:1 / -1}
-  .field label{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.25px}
-  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:11px 17px;appearance:none;-webkit-appearance:none}
-  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
-  .field textarea{min-height:96px;resize:vertical}
-  .field input::placeholder,.field textarea::placeholder{color:var(--text);opacity:.8}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--yellow);outline-offset:1px}
-  .form-actions{display:grid;justify-items:center;gap:8px;margin-top:4px}
-  .form-actions small{font-size:12px;letter-spacing:.5px;font-weight:600;text-align:center}
-  .status{min-height:20px;font-size:14px;font-weight:600;text-align:center}
-  .status.ok{color:var(--green)}
-  .status.err{color:#b3261e}
+  /* 6. Purchase flow */
+  .flow { background: var(--sand); }
+  .journey { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; padding-top: 4px; }
+  .journey span.step-pill { background: var(--green); color: var(--white); border-radius: 9999px; padding: 4px 8px; font-size: 12px; letter-spacing: .5px; font-weight: 600; }
+  .journey span.step-pill.end { background: var(--yellow); color: var(--ink); }
+  .journey .icon { font-size: 14px; color: var(--brown); }
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; }
+  .step { background: var(--white); border: 1px solid var(--border); border-radius: 32px; padding: 25px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .step-top { display: flex; justify-content: space-between; align-items: center; }
+  .step-num { background: var(--light-yellow); color: var(--ink); border-radius: 9999px; padding: 4px 8px; font-size: 12px; font-weight: 600; letter-spacing: .5px; }
+  .step-icon { width: 40px; height: 40px; border-radius: 16px; background: var(--leaf-bg); color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-size: 16px; line-height: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: var(--green); }
+  .step p { font-size: 15px; line-height: 24px; }
+  .step ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .step ul li { display: flex; gap: 8px; align-items: flex-start; }
+  .step ul li::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: var(--yellow); margin-top: 8px; flex-shrink: 0; }
+  .step .photo-small { height: 146px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+  .step .photo-small img { width: 100%; height: 100%; object-fit: cover; }
+  .step-note { background: var(--cream); border-radius: 16px; padding: 8px 12px; font-size: 14px; }
+  .step-link { color: var(--green); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; }
+  .step-link .icon { font-size: 18px; }
+
+  /* Visit form (Step 03) */
+  .form-card { margin-top: 32px; background: var(--white); border: 1px solid var(--border); border-radius: 32px; padding: 33px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .form-card h3 { color: var(--green); font-size: 28px; line-height: 36px; font-weight: 700; text-align: center; }
+  .form-card > p { text-align: center; font-size: 16px; line-height: 24px; margin-top: 4px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 24px; margin-top: 24px; }
+  label.field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: var(--heading); }
+  label.field .req { color: #b34a1c; }
+  .field input, .field select { width: 100%; border: 1px solid var(--border); background: var(--white); border-radius: 16px; padding: 11px 17px; font: inherit; font-size: 15px; color: var(--heading); outline: none; }
+  .field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(36,90,54,.15); }
+  .form-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+  .form-msg { font-size: 14px; font-weight: 600; min-height: 20px; text-align: center; }
+  .form-msg.ok { color: var(--green); }
+  .form-msg.err { color: #b34a1c; }
 
   /* Final CTA banner */
-  .final{background:var(--green);color:#fff;border-radius:32px;padding:32px;display:grid;gap:16px;justify-items:center;text-align:center;box-shadow:var(--shadow-lg);margin-top:32px}
-  .final h2{color:#fff;font-size:28px;letter-spacing:-.25px}
-  .final p{color:rgba(255,255,255,.9);font-size:18px;max-width:672px}
-  .final .cta-row{justify-content:center}
+  .banner { margin-top: 32px; background: var(--green); color: var(--white); border-radius: 32px; padding: 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .banner h2 { color: var(--white); font-size: 36px; line-height: 44px; font-weight: 700; }
+  .banner p { font-size: 18px; line-height: 28px; color: var(--white); }
+  .banner-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
 
-  /* 10. FAQ */
-  .faq{background:var(--cream)}
-  .faq-wrap{max-width:896px;margin:0 auto;padding:0 32px;display:grid;gap:32px}
-  .faq h2{text-align:center}
-  .faq-list{display:grid;gap:16px}
-  details{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:18px;color:var(--ink)}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"";width:9px;height:9px;flex-shrink:0;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-  details[open] summary::after{transform:rotate(-135deg)}
-  details p{padding:0 24px 24px;font-size:16px}
+  /* 7. FAQ */
+  .faq { background: var(--cream); padding-left: 0; padding-right: 0; }
+  .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 32px; }
+  .faq h2 { text-align: center; color: var(--green); font-size: 40px; line-height: 48px; letter-spacing: -0.5px; font-weight: 700; }
+  .faq-list { display: flex; flex-direction: column; gap: 16px; }
+  details.qa { background: var(--white); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  details.qa summary { list-style: none; cursor: pointer; padding: 24px; display: flex; align-items: center; justify-content: space-between; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 18px; color: var(--heading); }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary .icon { color: var(--brown); transition: transform .2s ease; }
+  details.qa[open] summary .icon { transform: rotate(180deg); }
+  details.qa .answer { padding: 0 24px 24px; font-size: 16px; line-height: 26px; }
 
-  /* 11. Contact */
-  .contact{background:var(--beige)}
-  .contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:start}
-  .contact-left{display:grid;gap:24px}
-  .contact-left .sec-copy{display:grid;gap:16px}
-  .contact-left p{font-size:18px}
-  .contact-card{background:#fff;border:1px solid var(--line);border-radius:32px;padding:25px;display:grid;gap:16px;box-shadow:var(--shadow)}
-  .info-row{display:flex;gap:16px;align-items:center}
-  .info-row .icon-box{width:44px;height:44px;border-radius:16px}
-  .info-row small{display:block;font-size:12px;letter-spacing:.5px;font-weight:600;text-transform:uppercase;color:var(--text)}
-  .info-row strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:600;color:var(--green)}
-  .info-row a.link{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:600;color:var(--green);text-decoration:none;word-break:break-all}
-  .info-row a.link:hover{text-decoration:underline}
-  .info-row span.val{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:600;color:var(--ink)}
-  .contact-right{background:#fff;border:1px solid var(--line);border-radius:32px;padding:33px;box-shadow:var(--shadow-lg)}
-  .contact-right .form-actions .btn{width:100%}
+  /* 8. Contact */
+  .contact { background: var(--sand); }
+  .contact-grid { display: grid; grid-template-columns: 488px 1fr; gap: 32px; align-items: start; }
+  .contact-left h2 { color: var(--green); font-size: 40px; line-height: 48px; letter-spacing: -0.5px; font-weight: 700; margin-bottom: 16px; }
+  .contact-left > p { font-size: 18px; line-height: 28px; margin-bottom: 24px; }
+  .info-list { display: flex; flex-direction: column; gap: 16px; }
+  .info-item { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 20px; display: flex; gap: 16px; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .info-icon { width: 44px; height: 44px; border-radius: 16px; background: var(--leaf-bg); color: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .info-item small { display: block; font-size: 12px; letter-spacing: .5px; font-weight: 600; text-transform: uppercase; color: var(--brown); }
+  .info-item a { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 16px; color: var(--heading); word-break: break-all; }
+  .contact-right { background: var(--white); border: 1px solid var(--border); border-radius: 32px; padding: 33px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.08); }
+  .contact-right h3 { color: var(--green); font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: 4px; }
+  .contact-right > p { font-size: 15px; margin-bottom: 20px; }
+  .contact-right .form-actions { margin-top: 20px; }
+  .contact-right .fine { font-size: 13px; text-align: center; }
 
-  /* Subtle 3D depth (CSS only, lightweight) */
-  .hero .photo{transform:translate3d(calc(var(--px,0) * -16px),calc(var(--py,0) * -10px + var(--sy,0) * 60px),0) scale(1.1);transition:transform .25s linear;will-change:transform}
-  .collage{perspective:1200px}
-  .collage .main{transform-style:preserve-3d;transform:rotateX(calc(var(--py,0) * 2.5deg)) rotateY(calc(var(--px,0) * -3.5deg));transition:transform .4s ease}
-  .collage .inset{transform:translate3d(calc(var(--px,0) * 12px),calc(var(--py,0) * 8px),60px);transition:transform .3s linear;will-change:transform}
-  .variety-grid,.bento,.steps{perspective:1200px}
-  .variety,.figure,.step{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
-  .figure .photo,.variety .thumb .photo{transition:transform .6s ease}
-  @media (hover:hover) and (pointer:fine){
-    .variety:hover,.figure:hover,.step:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg);box-shadow:0 22px 40px -18px rgba(36,90,54,.35)}
-    .variety:hover .photo,.figure:hover .photo{transform:scale(1.06)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{transition:none!important}
-    .hero .photo,.collage .main,.collage .inset{transform:none!important}
+  footer { background: var(--green-dark); color: rgba(255,255,255,.75); padding: 32px 0; text-align: center; font-size: 14px; }
+  footer strong { color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* Responsive: tablet */
+  @media (max-width: 1024px) {
+    .about-text, .about-photos, .fig-large, .fig-right, .offer-copy, .offer-img { grid-column: 1 / -1; }
+    .fig-row { grid-column: span 6; }
+    .variety-card { grid-column: span 3; }
+    .timeline { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .contact-grid { grid-template-columns: 1fr; }
   }
 
-  /* Responsive */
-  @media (max-width:1100px){
-    .wrap{padding:0 24px}
-    section{padding:72px 0}
-    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .offer-copy{padding:36px}
+  /* Responsive: phone */
+  @media (max-width: 720px) {
+    section { padding: 48px 0; }
+    .hero { min-height: auto; padding: 96px 0 40px; }
+    .hero-inner { margin-left: 0; gap: 16px; }
+    .hero h1 { font-size: 34px; line-height: 42px; }
+    .hero p.lead { font-size: 16px; line-height: 24px; }
+    .hero-bg::after { background: linear-gradient(180deg, rgba(36,90,54,.9), rgba(36,90,54,.8)); }
+    .topbar { left: 20px; right: 20px; top: 16px; }
+    .logo img { height: 44px; }
+    .topbar-call { padding: 6px 12px; font-size: 13px; }
+    .trust-row { flex-direction: column; gap: 8px; padding-top: 12px; }
+    .trust-row div { flex: none; }
+    .btn { padding: 14px 24px; font-size: 14px; }
+    .cta-row { gap: 12px; }
+    .section-head { margin-bottom: 24px; gap: 12px; }
+    .section-head h2, .about-text h2, .faq h2, .offer-copy h2, .contact-left h2 { font-size: 28px; line-height: 36px; }
+    .section-head p { font-size: 16px; line-height: 24px; }
+    .about-grid { gap: 24px; }
+    .about-text { gap: 16px; }
+    .about-text p, .offer-copy p, .contact-left > p { font-size: 15px; line-height: 24px; }
+    .feature-grid, .form-grid { grid-template-columns: 1fr; }
+    .feature { padding: 18px; box-shadow: none; }
+    .photo-frame { box-shadow: none; border-radius: 20px; }
+    .photo-overlap { position: static; width: 100%; margin-top: 12px; box-shadow: none; border-radius: 20px; }
+    .about-photos { padding-bottom: 0; }
+    .about-grid, .variety-grid, .gallery-grid, .timeline { grid-template-columns: 1fr; }
+    .about-text, .about-photos, .variety-card, .fig-large, .fig-right, .fig-row, .offer-copy, .offer-img, .variety-card.wide-left { grid-column: 1 / -1; }
+    .variety-card { box-shadow: none; flex: 0 0 82%; }
+    .car-btn { display: none; }
+    .variety-grid { gap: 16px; }
+    .variety-img { height: 200px; }
+    .variety-body { padding: 18px; gap: 12px; }
+    .varieties-cta { padding: 20px; margin-top: 16px; box-shadow: none; }
+    .varieties-cta h3 { font-size: 22px; line-height: 30px; }
+    .varieties-cta p { font-size: 16px; line-height: 24px; }
+    .gallery-grid { gap: 12px; }
+    .fig-large .fig-img, .fig-right .fig-img { height: 220px; }
+    .fig-row .fig-img { height: 200px; }
+    .figure { box-shadow: none; border-radius: 20px; }
+    .figure figcaption { padding: 12px; }
+    .figure figcaption strong { font-size: 16px; }
+    .gallery-note { font-size: 11px; }
+    .offer-card { box-shadow: none; }
+    .offer-copy { padding: 24px; }
+    .offer-img { min-height: 220px; }
+    .offer-img img { min-height: 220px; }
+    .timeline { gap: 16px; }
+    .step { padding: 18px; gap: 12px; box-shadow: none; border-radius: 24px; }
+    .step .photo-small { height: 160px; }
+    .step-note { font-size: 13px; }
+    .journey { gap: 4px; }
+    .journey span.step-pill { font-size: 11px; padding: 3px 6px; }
+    .form-card, .contact-right { padding: 20px; box-shadow: none; border-radius: 24px; }
+    .form-card h3 { font-size: 22px; line-height: 30px; }
+    .form-actions { margin-top: 16px; }
+    .varieties-cta, .banner { border-radius: 24px; }
+    .banner { margin-top: 24px; padding: 24px; }
+    .banner h2 { font-size: 26px; line-height: 34px; }
+    .banner p { font-size: 16px; line-height: 24px; }
+    .banner-actions { flex-direction: column; width: 100%; }
+    .banner-actions .btn { width: 100%; }
+    .faq-wrap { padding: 0 20px; gap: 20px; }
+    .faq-list { gap: 12px; }
+    details.qa summary { padding: 16px; font-size: 16px; }
+    details.qa .answer { padding: 0 16px 16px; font-size: 15px; line-height: 24px; }
+    .info-item { padding: 14px; box-shadow: none; }
+    .info-icon { width: 38px; height: 38px; }
+    .contact-grid { gap: 20px; }
+    .info-list { gap: 12px; }
+    .wrap { padding: 0 20px; }
   }
-  @media (max-width:900px){
-    .split,.offer,.contact-grid{grid-template-columns:1fr}
-    .variety-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .variety,.variety:nth-child(4),.variety:nth-child(5){grid-column:auto}
-    .variety:last-child:nth-child(odd){grid-column:1 / -1}
-    .bento{grid-template-columns:1fr}
-    .b-lg,.b-md,.b-sm{grid-column:auto}
-    .figure.lg .frame,.figure.md .frame{height:320px}
-    .offer-img{min-height:320px}
-    .collage{padding-bottom:0}
-    .collage .inset{position:relative;right:auto;bottom:auto;margin:-48px 24px 0 auto;width:200px}
-    .hero{min-height:auto}
-    .hero-content{padding:72px 0}
-  }
-  @media (max-width:600px){
-    .wrap,.faq-wrap{padding:0 20px}
-    section{padding:56px 0}
-    .feature-grid,.form-grid{grid-template-columns:1fr}
-    .variety-grid{grid-template-columns:1fr}
-    .variety:last-child:nth-child(odd){grid-column:auto}
-    .steps{grid-template-columns:1fr}
-    .sec-head h2,.split h2,.offer h2,.faq h2,.contact h2{font-size:28px}
-    .offer-copy{padding:28px}
-    .form-card,.contact-right,.final{padding:24px}
-    .cta-row .btn{width:100%}
-    .collage .inset{width:160px}
-    details p{padding:0 20px 20px}
-    summary{padding:20px;font-size:16px}
-  }
+
+  /* Logo fallback when the logo file is missing */
+  .logo img.missing { display: none; }
+  .logo img.missing + .logo-text { display: inline; }
 </style>
 </head>
 <body>
 
-<!-- Shared SVG icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
-    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
-  </defs>
-</svg>
-
-<!-- 4. Hero Section -->
+<!-- 1. HERO -->
 <header class="hero" id="top">
-  <img class="photo" src="assets/hero-orchard.jpg" alt="Ripe golden-yellow mangoes hanging from lush green mango trees in the Mango Buddyzz orchard" onerror="this.remove()">
-  <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-content">
-      <span class="eyebrow"><svg class="ic"><use href="#i-leaf"/></svg>Fresh from our farm</span>
-      <h1>From Our Farm to Your Hands – Fresh Mangoes, Naturally!</h1>
-      <p class="lead">Enjoy the real taste of farm-fresh mangoes! Visit our mango farm, explore the freshness, choose your favourite mangoes, and take them home directly from us.</p>
-      <div class="cta-row">
-        <a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Now – Let's Talk Mangoes</a>
-        <a class="btn btn-white" href="#visit"><svg class="ic"><use href="#i-pin"/></svg>Plan Your Farm Visit</a>
-      </div>
-      <div class="trust">
-        <span><svg class="ic"><use href="#i-check"/></svg>Farm Fresh Mangoes</span>
-        <span><svg class="ic"><use href="#i-store"/></svg>Direct Farm Purchase</span>
-        <span><svg class="ic"><use href="#i-tag"/></svg>No Middlemen</span>
-      </div>
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/hero-orchard.jpg" alt="" fetchpriority="high" />
+  </div>
+  <div class="topbar">
+    <a class="logo" href="#top" aria-label="Mango Buddyzz home">
+      <img src="assets/logo.jpg" alt="Mango Buddyzz logo" onerror="this.classList.add('missing')" />
+      <span class="logo-text">Mango Buddyzz</span>
+    </a>
+    <a class="topbar-call" href="tel:8072342492"><span class="icon" style="font-size:18px">call</span>Call</a>
+  </div>
+  <div class="hero-inner">
+    <span class="pill"><span class="icon" style="font-size:18px">eco</span>Fresh from our farm</span>
+    <h1>From Our Farm to Your Hands – Fresh Mangoes, Naturally!</h1>
+    <p class="lead">Enjoy the real taste of farm-fresh mangoes! Visit our mango farm, explore the freshness, choose your favourite mangoes, and take them home directly from us.</p>
+    <div class="cta-row">
+      <a class="btn" href="tel:8072342492"><span class="icon">call</span>Call now – let's talk mangoes</a>
+      <a class="btn btn-white" href="#visit"><span class="icon" style="color:var(--green)">event_available</span><span style="color:var(--green)">Plan your farm visit</span></a>
+    </div>
+    <div class="trust-row">
+      <div><span class="icon">nutrition</span>Farm Fresh Mangoes</div>
+      <div><span class="icon">storefront</span>Direct Farm Purchase</div>
+      <div><span class="icon">handshake</span>No Middlemen</div>
     </div>
   </div>
 </header>
 
-<!-- 5. About Us Section -->
+<!-- 2. ABOUT US -->
 <section class="about">
-  <div class="wrap split">
-    <div class="collage">
-      <div class="frame main" role="img" aria-label="Sunlit rows of lush green mango trees at Mango Buddyzz farm">
-        <img class="photo" src="assets/about-orchard.jpg" alt="" onerror="this.remove()">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photos">
+        <div class="photo-frame"><img src="assets/about-farm-rows.jpg" alt="Sunlit rows of lush green mango trees at Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="photo-overlap">
+          <div class="photo-frame"><img src="assets/about-basket.jpg" alt="Woven cane basket filled with freshly harvested ripe golden mangoes" loading="lazy" decoding="async" /></div>
+        </div>
       </div>
-      <div class="inset">
-        <img class="photo" src="assets/about-basket.jpg" alt="Woven cane basket filled with freshly harvested ripe golden mangoes" onerror="this.remove()">
-      </div>
-    </div>
-    <div class="about-copy">
-      <h2>A Little Farm, A Lot of Mango Love!</h2>
-      <p>Welcome to Mango Buddyzz, where every mango comes with freshness, care, and a whole lot of love.</p>
-      <p>We believe that the best way to enjoy mangoes is to get them straight from the farm. Our mangoes are grown with care, and we invite you to experience the freshness for yourself. Instead of buying through middlemen or online delivery platforms, you can connect directly with us, visit our farm, explore the mangoes, and purchase them fresh.</p>
-      <div class="feature-grid">
-        <article class="card">
-          <div class="card-head"><span class="icon-box" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-leaf"/></svg></span><h3>Fresh from the Farm</h3></div>
-          <p>Enjoy naturally grown, fresh mangoes.</p>
-        </article>
-        <article class="card">
-          <div class="card-head"><span class="icon-box" style="background:var(--peach);color:var(--brown)"><svg class="ic"><use href="#i-tag"/></svg></span><h3>Direct Purchase</h3></div>
-          <p>Buy directly from the farm without unnecessary middlemen.</p>
-        </article>
-        <article class="card">
-          <div class="card-head"><span class="icon-box" style="background:#f8ffea;color:var(--green)"><svg class="ic"><use href="#i-compass"/></svg></span><h3>Farm Experience</h3></div>
-          <p>Visit our farm and select your mangoes.</p>
-        </article>
-        <article class="card">
-          <div class="card-head"><span class="icon-box" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-heart"/></svg></span><h3>Quality &amp; Care</h3></div>
-          <p>Every mango is handled with care.</p>
-        </article>
+      <div class="about-text">
+        <h2>A Little Farm, A Lot of Mango Love!</h2>
+        <p>Welcome to Mango Buddyzz, where every mango comes with freshness, care, and a whole lot of love.</p>
+        <p>We believe that the best way to enjoy mangoes is to get them straight from the farm. Our mangoes are grown with care, and we invite you to experience the freshness for yourself. Instead of buying through middlemen or online delivery platforms, you can connect directly with us, visit our farm, explore the mangoes, and purchase them fresh.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-head">
+              <div class="feature-icon" style="background:var(--leaf-bg)"><span class="icon" style="color:var(--green)">spa</span></div>
+              <h3>Fresh from the Farm</h3>
+            </div>
+            <p>Enjoy naturally grown, fresh mangoes.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-head">
+              <div class="feature-icon" style="background:var(--light-yellow)"><span class="icon" style="color:var(--brown)">shopping_bag</span></div>
+              <h3>Direct Purchase</h3>
+            </div>
+            <p>Buy directly from the farm without unnecessary middlemen.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-head">
+              <div class="feature-icon" style="background:#f8ffea"><span class="icon" style="color:var(--green)">agriculture</span></div>
+              <h3>Farm Experience</h3>
+            </div>
+            <p>Visit our farm and select your mangoes.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-head">
+              <div class="feature-icon" style="background:var(--leaf-bg)"><span class="icon" style="color:var(--green)">verified</span></div>
+              <h3>Quality &amp; Care</h3>
+            </div>
+            <p>Every mango is handled with care.</p>
+          </article>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6. Our Mango Varieties Section -->
+<!-- 3. OUR MANGO VARIETIES -->
 <section class="varieties">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><svg class="ic"><use href="#i-leaf"/></svg>Our mango varieties</span>
+    <div class="section-head">
+      <span class="pill"><span class="icon" style="font-size:18px">nutrition</span>Our mango varieties</span>
       <h2>A Mango for Every Taste!</h2>
       <p>Explore the delicious mango varieties available at Mango Buddyzz. Every variety has its own unique appearance, flavour, and charm. Discover your favourites and visit our farm to choose them fresh!</p>
     </div>
-    <div class="variety-grid">
-      <article class="variety">
-        <div class="thumb frame"><img class="photo" src="assets/variety-javari.jpg" alt="Fresh Javari Mango from Mango Buddyzz farm" onerror="this.remove()"></div>
-        <div class="body">
-          <div>
-            <h3>Javari Mango</h3>
-            <p class="tamil">ஜவாரி மாம்பழம்</p>
-          </div>
+
+    <div class="carousel-wrap">
+    <button class="car-btn prev" aria-label="Previous variety" onclick="document.getElementById('varietyTrack').scrollBy({left:-320,behavior:'smooth'})">&#8249;</button>
+    <div class="variety-grid" id="varietyTrack">
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-javari.jpg" alt="Fresh Javari Mango (ஜவாரி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Javari Mango</h3>
+          <span class="variety-tamil">ஜவாரி மாம்பழம்</span>
           <p>Discover the traditional taste of Javari mangoes, loved by mango enthusiasts.</p>
-          <a class="btn btn-small" href="#enquire"><svg class="ic"><use href="#i-phone"/></svg>Enquire Now</a>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety">
-        <div class="thumb frame"><img class="photo" src="assets/variety-muku.jpg" alt="Fresh Muku Mango from Mango Buddyzz farm" onerror="this.remove()"></div>
-        <div class="body">
-          <div>
-            <h3>Muku Mango</h3>
-            <p class="tamil">முக்கு மாம்பழம்</p>
-          </div>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-muku.jpg" alt="Fresh Muku Mango (முக்கு மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Muku Mango</h3>
+          <span class="variety-tamil">முக்கு மாம்பழம்</span>
           <p>Explore the unique Muku mango variety and enjoy its distinctive traditional appeal.</p>
-          <a class="btn btn-small" href="#enquire"><svg class="ic"><use href="#i-phone"/></svg>Enquire Now</a>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety">
-        <div class="thumb frame"><img class="photo" src="assets/variety-banganapalli.jpg" alt="Fresh Banganapalli Mango from Mango Buddyzz farm" onerror="this.remove()"></div>
-        <div class="body">
-          <div>
-            <h3>Banganapalli Mango</h3>
-            <p class="tamil">பங்கனப்பள்ளி மாம்பழம்</p>
-          </div>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-banganapalli.jpg" alt="Fresh Banganapalli Mango (பங்கனப்பள்ளி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Banganapalli Mango</h3>
+          <span class="variety-tamil">பங்கனப்பள்ளி மாம்பழம்</span>
           <p>Known for its beautiful golden-yellow appearance, Banganapalli is a favourite among mango lovers.</p>
-          <a class="btn btn-small" href="#enquire"><svg class="ic"><use href="#i-phone"/></svg>Enquire Now</a>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety">
-        <div class="thumb frame"><img class="photo" src="assets/variety-senthoora.jpg" alt="Fresh Senthoora Mango from Mango Buddyzz farm" onerror="this.remove()"></div>
-        <div class="body">
-          <div>
-            <h3>Senthoora Mango</h3>
-            <p class="tamil">செந்தூரா மாம்பழம்</p>
-          </div>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-senthoora.jpg" alt="Fresh Senthoora Mango (செந்தூரா மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Senthoora Mango</h3>
+          <span class="variety-tamil">செந்தூரா மாம்பழம்</span>
           <p>A beautiful traditional mango variety that adds colour and flavour to the mango season.</p>
-          <a class="btn btn-small" href="#enquire"><svg class="ic"><use href="#i-phone"/></svg>Enquire Now</a>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
-      <article class="variety">
-        <div class="thumb frame"><img class="photo" src="assets/variety-rumani.jpg" alt="Fresh Rumani Mango from Mango Buddyzz farm" onerror="this.remove()"></div>
-        <div class="body">
-          <div>
-            <h3>Rumani Mango</h3>
-            <p class="tamil">ருமானி மாம்பழம்</p>
-          </div>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-rumani.jpg" alt="Fresh Rumani Mango (ருமானி மாம்பழம்) from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Rumani Mango</h3>
+          <span class="variety-tamil">ருமானி மாம்பழம்</span>
           <p>Explore Rumani mangoes and experience another delightful variety from our farm.</p>
-          <a class="btn btn-small" href="#enquire"><svg class="ic"><use href="#i-phone"/></svg>Enquire Now</a>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
+        </div>
+      </article>
+      <article class="variety-card">
+        <div class="variety-img"><img src="assets/variety-himayat.jpg" alt="Fresh Himayat Mango from Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
+        <div class="variety-body">
+          <h3>Himayat Mango</h3>
+          <p>Enjoy the sweet, rich taste of Himayat mangoes, a farm favourite each season.</p>
+          <a class="btn btn-small" href="#visit"><span class="icon" style="font-size:18px">mail</span>Enquire Now</a>
         </div>
       </article>
     </div>
+    <button class="car-btn next" aria-label="Next variety" onclick="document.getElementById('varietyTrack').scrollBy({left:320,behavior:'smooth'})">&#8250;</button>
+    </div>
+
     <div class="varieties-cta">
       <h3>Found Your Favourite Mango?</h3>
       <p>Call us to check availability and plan your farm visit!</p>
-      <a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Now – Enquire About Mangoes</a>
-      <small>Availability is seasonal and confirmed directly by calling the farm owner.</small>
+      <a class="btn" href="tel:8072342492"><span class="icon">call</span>Call now – enquire about mangoes</a>
+      <p class="small-note">Availability is seasonal and confirmed directly by calling the farm owner.</p>
     </div>
   </div>
 </section>
 
-<!-- 7. Farm Experience / Mango Gallery Section -->
+<!-- 4. FARM GALLERY -->
 <section class="gallery">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Come Explore the Beauty<br>of Our Mango Farm!</h2>
+    <div class="section-head">
+      <h2>Come Explore the Beauty<br />of Our Mango Farm!</h2>
       <p>More than just mangoes, it's an experience worth visiting. Take a look at our farm, the trees, and the beautiful mangoes growing naturally.</p>
     </div>
-    <div class="bento">
-      <figure class="figure lg b-lg">
-        <div class="frame"><img class="photo" src="assets/gallery-large.jpg" alt="Lush green mango tree filled with mangoes ready to ripen in the Mango Buddyzz orchard" onerror="this.remove()"></div>
-        <figcaption>Mango Trees Filled with Ripe Mangoes <small>Orchard Preview</small></figcaption>
+
+    <div class="gallery-grid">
+      <figure class="figure fig-large">
+        <div class="fig-img"><img src="assets/gallery-tree.jpg" alt="Lush green mango tree filled with mangoes ready to ripen in the Mango Buddyzz orchard" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
+        <figcaption><strong>Mango Trees Filled with Ripe Mangoes</strong><span class="tag">ORCHARD PREVIEW</span></figcaption>
       </figure>
-      <figure class="figure md b-md">
-        <div class="frame"><img class="photo" src="assets/gallery-branches.jpg" alt="Fresh mangoes growing naturally on green branches" onerror="this.remove()"></div>
-        <figcaption>Fresh Mangoes on Branches <small>Orchard Preview</small></figcaption>
+      <figure class="figure fig-right">
+        <div class="fig-img"><img src="assets/gallery-branches.jpg" alt="Fresh mangoes growing naturally on green branches" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
+        <figcaption><strong>Fresh Mangoes on Branches</strong><span class="tag">ORCHARD PREVIEW</span></figcaption>
       </figure>
-      <figure class="figure b-sm">
-        <div class="frame"><img class="photo" src="assets/gallery-harvest.jpg" alt="Hand-picking ripe mangoes during harvest" onerror="this.remove()"></div>
-        <figcaption>Mango Harvesting</figcaption>
+      <figure class="figure fig-row">
+        <div class="fig-img"><img src="assets/gallery-harvest.jpg" alt="Hand-picking ripe mangoes during harvest" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
+        <figcaption class="plain"><strong>Mango Harvesting</strong></figcaption>
       </figure>
-      <figure class="figure b-sm">
-        <div class="frame"><img class="photo" src="assets/gallery-basket.jpg" alt="Traditional bamboo baskets overflowing with perfectly ripe golden-yellow Indian mangoes" onerror="this.remove()"></div>
-        <figcaption>Freshly Picked Mango Baskets</figcaption>
+      <figure class="figure fig-row">
+        <div class="fig-img"><img src="assets/gallery-baskets.jpg" alt="Traditional bamboo baskets overflowing with perfectly ripe golden-yellow Indian mangoes" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
+        <figcaption class="plain"><strong>Freshly Picked Mango Baskets</strong></figcaption>
       </figure>
-      <figure class="figure b-sm">
-        <div class="frame"><img class="photo" src="assets/gallery-farm.jpg" alt="Beautiful green mango farm surroundings" onerror="this.remove()"></div>
-        <figcaption>Green Farm Surroundings</figcaption>
+      <figure class="figure fig-row">
+        <div class="fig-img"><img src="assets/about-farm-rows.jpg" alt="Beautiful green mango farm surroundings" loading="lazy" decoding="async" style="height:100%;width:100%;object-fit:cover" /></div>
+        <figcaption class="plain"><strong>Green Farm Surroundings</strong></figcaption>
       </figure>
     </div>
-    <div class="gallery-cta">
-      <small>Images shown are representative placeholders — replace with your actual Mango Buddyzz farm photographs.</small>
-      <a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Want to Experience It Yourself? Call Us Today!</a>
+
+    <div class="gallery-cta" style="margin-top:32px;flex-direction:column;align-items:center;gap:8px">
+      <p class="gallery-note">Images shown are representative placeholders — replace with your actual Mango Buddyzz farm photographs.</p>
+      <a class="btn" href="tel:8072342492"><span class="icon">call</span>Want to experience it yourself? Call us today!</a>
     </div>
   </div>
 </section>
 
-<!-- 8. First Purchase Discount Section -->
-<section class="offer-wrap">
+<!-- 5. FIRST PURCHASE DISCOUNT -->
+<section class="offer">
   <div class="wrap">
-    <div class="offer">
+    <div class="offer-card">
       <div class="offer-copy">
-        <span class="pill-yellow"><svg class="ic"><use href="#i-tag"/></svg>Special welcome offer</span>
-        <h2>First Time at Mango Buddyzz?<br>Here's a Sweet Surprise!</h2>
+        <span class="pill" style="background:var(--yellow);align-self:flex-start"><span class="icon" style="font-size:18px">redeem</span>Special welcome offer</span>
+        <h2>First Time at Mango Buddyzz?<br />Here's a Sweet Surprise!</h2>
         <p>Your first visit deserves something special! Come visit our farm, make your first purchase, and enjoy an exclusive welcome discount.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Special discount on your first farm purchase.</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Fresh mangoes directly from our farm.</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Special deals on selected bulk purchases.</li>
+        <ul class="offer-list">
+          <li><span class="icon" style="color:var(--yellow)">check_circle</span>Special discount on your first farm purchase.</li>
+          <li><span class="icon" style="color:var(--yellow)">check_circle</span>Fresh mangoes directly from our farm.</li>
+          <li><span class="icon" style="color:var(--yellow)">check_circle</span>Special deals on selected bulk purchases.</li>
         </ul>
-        <div>
-          <a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Now to Know Your Offer</a>
+        <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px">
+          <a class="btn" href="tel:8072342492" style="align-self:flex-start"><span class="icon">call</span>Call now to know your offer</a>
+          <span class="fine">Offer details and eligibility can be confirmed directly with the farm owner.</span>
         </div>
-        <p class="note">Offer details and eligibility can be confirmed directly with the farm owner.</p>
       </div>
-      <div class="offer-img frame">
-        <img class="photo" src="assets/offer-table.jpg" alt="Freshly picked ripe golden mangoes arranged on a wooden farm table" onerror="this.remove()">
+      <div class="offer-img">
+        <img src="assets/offer-table.jpg" alt="Freshly picked ripe golden mangoes arranged on a wooden farm table" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. Customer Purchase Flow Section -->
+<!-- 6. CUSTOMER PURCHASE FLOW + VISIT REGISTRATION -->
 <section class="flow" id="visit">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><svg class="ic"><use href="#i-cart"/></svg>Customer purchase flow</span>
-      <h2>How to Buy Mangoes<br>from Mango Buddyzz?</h2>
+    <div class="section-head">
+      <span class="pill"><span class="icon" style="font-size:18px">route</span>Customer purchase flow</span>
+      <h2>How to Buy Mangoes<br />from Mango Buddyzz?</h2>
       <p>Your favourite mangoes are just a farm visit away! Follow these simple steps to bring home fresh, delicious mangoes directly from our farm.</p>
-      <div class="journey" aria-label="Journey summary">
-        <span class="pill">CALL</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">REGISTER</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">CONFIRM</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">VISIT</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">SELECT</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">BUY</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill">PAY</span><svg class="arrow ic"><use href="#i-arrow"/></svg>
-        <span class="pill last">ENJOY</span>
+      <div class="journey">
+        <span class="step-pill">CALL</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">REGISTER</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">CONFIRM</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">VISIT</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">SELECT</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">BUY</span><span class="icon">arrow_forward</span>
+        <span class="step-pill">PAY</span><span class="icon">arrow_forward</span>
+        <span class="step-pill end">ENJOY</span>
       </div>
     </div>
 
-    <div class="steps">
+    <div class="timeline">
       <article class="step">
-        <div class="step-top"><span class="pill">STEP 01</span><span class="icon-circle" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-compass"/></svg></span></div>
+        <div class="step-top"><span class="step-num">STEP 01</span><span class="step-icon"><span class="icon">nutrition</span></span></div>
         <h3>Explore our mango varieties</h3>
         <p>Browse our five traditional mango varieties and pick your favourites:</p>
         <ul>
-          <li>Javari Mango – ஜவாரி</li>
-          <li>Muku Mango – முக்கு</li>
-          <li>Banganapalli Mango – பங்கனப்பள்ளி</li>
-          <li>Senthoora Mango – செந்தூரா</li>
-          <li>Rumani Mango – ருமானி</li>
+          <li>Javari</li><li>Muku</li><li>Banganapalli</li><li>Senthoora</li><li>Rumani</li>
         </ul>
-        <div class="foot"><a class="link-row" href="#varieties">View Varieties <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+        <a class="step-link" href="#varieties">View varieties <span class="icon">arrow_forward</span></a>
       </article>
 
       <article class="step">
-        <div class="step-top"><span class="pill">STEP 02</span><span class="icon-circle" style="background:var(--peach);color:var(--brown)"><svg class="ic"><use href="#i-phone"/></svg></span></div>
+        <div class="step-top"><span class="step-num">STEP 02</span><span class="step-icon"><span class="icon">call</span></span></div>
         <h3>Call the farm owner</h3>
         <p>Call our farm owner directly to enquire about:</p>
-        <ul class="check-list">
-          <li><svg class="ic check"><use href="#i-tick"/></svg>Available mango varieties</li>
-          <li><svg class="ic check"><use href="#i-tick"/></svg>Current prices</li>
-          <li><svg class="ic check"><use href="#i-tick"/></svg>Available quantities</li>
-          <li><svg class="ic check"><use href="#i-tick"/></svg>Farm location &amp; visiting details</li>
+        <ul>
+          <li>Mango availability</li>
+          <li>Prices and bulk orders</li>
+          <li>Visit timings and directions</li>
+          <li>Varieties for the season</li>
         </ul>
-        <div class="foot"><a class="btn btn-small" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Now</a></div>
+        <a class="step-link" href="tel:8072342492">Call now <span class="icon">arrow_forward</span></a>
       </article>
 
       <article class="step">
-        <div class="step-top"><span class="pill">STEP 03</span><span class="icon-circle" style="background:var(--peach);color:var(--brown)"><svg class="ic"><use href="#i-calendar"/></svg></span></div>
+        <div class="step-top"><span class="step-num">STEP 03</span><span class="step-icon"><span class="icon">edit_note</span></span></div>
         <h3>Register your farm visit</h3>
         <p>Fill in the farm visit registration form below with your name, mobile number, preferred mango variety, expected quantity, and visit date and time.</p>
-        <div class="foot"><a class="btn btn-small btn-green" href="#register"><svg class="ic"><use href="#i-calendar"/></svg>Register Your Visit</a></div>
+        <a class="step-link" href="#register">Go to registration <span class="icon">arrow_forward</span></a>
       </article>
 
       <article class="step">
-        <div class="step-top"><span class="pill">STEP 04</span><span class="icon-circle" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-clock"/></svg></span></div>
+        <div class="step-top"><span class="step-num">STEP 04</span><span class="step-icon"><span class="icon">mark_email_read</span></span></div>
         <h3>Receive visit confirmation</h3>
         <p>Registration is a visit request only. Our farm owner contacts you directly to confirm your preferred date and time.</p>
-        <div class="note">“Your visit request has been received! Our farm owner will contact you shortly to confirm your visit.”</div>
+        <div class="step-note">Confirmation comes directly from the farm owner.</div>
       </article>
 
       <article class="step">
-        <div class="photo-box frame"><img class="photo" src="assets/visit-farm.jpg" alt="Lush green mango trees at Mango Buddyzz farm" onerror="this.remove()"></div>
-        <span class="pill" style="align-self:flex-start">STEP 05</span>
+        <div class="step-top"><span class="step-num">STEP 05</span><span class="step-icon"><span class="icon">park</span></span></div>
+        <div class="photo-small"><img src="assets/about-farm-rows.jpg" alt="Lush green mango trees at Mango Buddyzz farm" loading="lazy" decoding="async" /></div>
         <h3>Visit our mango farm</h3>
         <p>Come experience the freshness of our mango farm and explore the mangoes growing right here!</p>
       </article>
 
       <article class="step">
-        <div class="photo-box frame"><img class="photo" src="assets/choose-mangoes.jpg" alt="Freshly harvested mangoes ready for selection at the farm" onerror="this.remove()"></div>
-        <span class="pill" style="align-self:flex-start">STEP 06</span>
+        <div class="step-top"><span class="step-num">STEP 06</span><span class="step-icon"><span class="icon">touch_app</span></span></div>
+        <div class="photo-small"><img src="assets/step-06-selection.jpg" alt="Freshly harvested mangoes ready for selection at the farm" loading="lazy" decoding="async" /></div>
         <h3>Choose your favourite mangoes</h3>
         <p>Explore the freshly harvested mango varieties at the farm, pick your favourites, and choose the quantity you want.</p>
       </article>
 
       <article class="step">
-        <div class="step-top"><span class="pill">STEP 07</span><span class="icon-circle" style="background:#f8ffea;color:var(--green)"><svg class="ic"><use href="#i-cart"/></svg></span></div>
+        <div class="step-top"><span class="step-num">STEP 07</span><span class="step-icon"><span class="icon">payments</span></span></div>
         <h3>Make your payment</h3>
         <p>Make your payment directly at the farm to the owner using the available payment methods—simple, transparent, and personal.</p>
-        <div class="note warm">Direct farm payment only. No online checkout or delivery.</div>
+        <div class="step-note">Pay directly at the farm.</div>
       </article>
 
       <article class="step">
-        <div class="photo-box frame"><img class="photo" src="assets/take-home.jpg" alt="Basket filled with fresh ripe mangoes to take home" onerror="this.remove()"></div>
-        <span class="pill" style="align-self:flex-start;background:var(--yellow)">STEP 08</span>
+        <div class="step-top"><span class="step-num">STEP 08</span><span class="step-icon"><span class="icon">shopping_basket</span></span></div>
+        <div class="photo-small"><img src="assets/step-08-basket.jpg" alt="Basket filled with fresh ripe mangoes to take home" loading="lazy" decoding="async" /></div>
         <h3>Take home &amp; enjoy!</h3>
         <p>Take your freshly picked mangoes home and enjoy the authentic farm taste with your family and friends!</p>
       </article>
@@ -570,242 +608,203 @@
 
     <!-- Visit registration form (Step 03) -->
     <div class="form-card" id="register">
-      <div class="form-head">
-        <span class="eyebrow">Step 03 · Farm visit registration</span>
-        <h3>Register Your Farm Visit</h3>
-        <p>Submit your preferred visit details below. Our farm owner will call you to confirm availability and timing.</p>
-      </div>
-      <form data-sheet>
+      <h3>Farm Visit Registration</h3>
+      <p>Tell us a little about you and we'll arrange your visit.</p>
+      <form class="lead-form" novalidate>
         <div class="form-grid">
-          <div class="field">
-            <label for="v-name">Customer Name *</label>
-            <input id="v-name" name="name" type="text" placeholder="Enter your full name" required>
-          </div>
-          <div class="field">
-            <label for="v-phone">Mobile Number *</label>
-            <input id="v-phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" inputmode="numeric" required>
-          </div>
-          <div class="field">
-            <label for="v-variety">Preferred Mango Variety</label>
-            <select id="v-variety" name="variety">
-              <option>Javari Mango – ஜவாரி</option>
-              <option>Muku Mango – முக்கு</option>
-              <option>Banganapalli Mango – பங்கனப்பள்ளி</option>
-              <option>Senthoora Mango – செந்தூரா</option>
-              <option>Rumani Mango – ருமானி</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="v-qty">Expected Quantity</label>
-            <input id="v-qty" name="quantity" type="text" placeholder="e.g. 5 kg, 10 kg, or bulk crates">
-          </div>
-          <div class="field">
-            <label for="v-date">Preferred Visit Date</label>
-            <input id="v-date" name="date" type="date">
-          </div>
-          <div class="field">
-            <label for="v-time">Preferred Visit Time</label>
-            <select id="v-time" name="time">
+          <label class="field">Name <span class="req">*</span>
+            <input type="text" name="name" placeholder="Enter your full name" required />
+          </label>
+          <label class="field">Phone <span class="req">*</span>
+            <input type="tel" name="phone" placeholder="10-digit mobile number" required pattern="[0-9]{10}" inputmode="numeric" />
+          </label>
+          <label class="field">Email (optional)
+            <input type="email" name="email" placeholder="you@example.com" />
+          </label>
+          <label class="field">Preferred Visit Date <span class="req">*</span>
+            <input type="date" name="date" required />
+          </label>
+          <label class="field" style="grid-column: 1 / -1">Preferred Visit Time <span class="req">*</span>
+            <select name="time" required>
+              <option value="">Select a time</option>
               <option>Morning (7:00 AM – 11:00 AM)</option>
+              <option>Afternoon (11:00 AM – 3:00 PM)</option>
+              <option>Evening (3:00 PM – 6:00 PM)</option>
             </select>
-          </div>
-          <div class="field full">
-            <label for="v-msg">Additional Message (Optional)</label>
-            <textarea id="v-msg" name="message" placeholder="Any questions about varieties, directions, or group visit..."></textarea>
-          </div>
+          </label>
         </div>
         <div class="form-actions">
-          <button class="btn" type="submit"><svg class="ic"><use href="#i-calendar"/></svg>Register Your Visit</button>
-          <small>Registration is a farm visit request only—our farm owner will contact you to confirm.</small>
-          <p class="status" aria-live="polite"></p>
+          <button class="btn" type="submit"><span class="icon">send</span>Submit registration</button>
+          <div class="form-msg" aria-live="polite"></div>
         </div>
       </form>
     </div>
 
-    <!-- Final Call to Action Banner -->
-    <div class="final">
+    <!-- Final CTA banner -->
+    <div class="banner">
       <h2>Ready to Experience Fresh Mangoes?</h2>
-      <p>Don't just see the mangoes on our website. Come visit our farm, choose your favourites, and take home the freshness!</p>
-      <div class="cta-row">
-        <a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Now</a>
-        <a class="btn btn-white" href="#register"><svg class="ic"><use href="#i-calendar"/></svg>Register Your Farm Visit</a>
+      <p>Call the farm owner to plan your visit and check what's ready to pick.</p>
+      <div class="banner-actions">
+        <a class="btn" href="tel:8072342492"><span class="icon">call</span>Call now</a>
+        <a class="btn btn-white" href="#contact"><span class="icon" style="color:var(--green)">mail</span><span style="color:var(--green)">Send an enquiry</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10. FAQ Section -->
+<!-- 7. FAQ -->
 <section class="faq">
   <div class="faq-wrap">
     <h2>Got Questions? We've Got Answers!</h2>
     <div class="faq-list">
-      <details>
-        <summary>Q1. How can I purchase mangoes from Mango Buddyzz?</summary>
-        <p>Buy directly at the farm. Register your visit, the farm owner confirms the time, and you pay the owner at the farm.</p>
+      <details class="qa">
+        <summary>Q1. How can I purchase mangoes from Mango Buddyzz?<span class="icon">expand_more</span></summary>
+        <div class="answer">You can buy mangoes directly at our farm. Register your visit on our website or call us, visit the farm, choose your mangoes, and pay the farm owner directly.</div>
       </details>
-      <details>
-        <summary>Q2. Do you provide home delivery?</summary>
-        <p>No. Mangoes are collected directly from the farm, and payment is made there. There is no online checkout or delivery.</p>
+      <details class="qa">
+        <summary>Q2. Do you provide home delivery?<span class="icon">expand_more</span></summary>
+        <div class="answer">No. We don't offer home delivery or online checkout. Mangoes are bought directly at the farm, so you can choose them fresh.</div>
       </details>
-      <details>
-        <summary>Q3. Can I visit the mango farm before purchasing?</summary>
-        <p>Yes. Visiting the farm is the best way to explore the freshness and choose your favourite mangoes.</p>
+      <details class="qa">
+        <summary>Q3. Can I visit the mango farm before purchasing?<span class="icon">expand_more</span></summary>
+        <div class="answer">Yes. We welcome visitors. Register your visit using the form on this page, or call us, and our farm owner will confirm your date and time.</div>
       </details>
-      <details>
-        <summary>Q4. Can I buy mangoes in bulk?</summary>
-        <p>Yes. Share your expected quantity (for example, bulk crates) in the form, and the farm owner will discuss selected bulk deals with you.</p>
+      <details class="qa">
+        <summary>Q4. Can I buy mangoes in bulk?<span class="icon">expand_more</span></summary>
+        <div class="answer">Yes. We offer special deals on selected bulk purchases. Call us to check availability and pricing for bulk orders.</div>
       </details>
-      <details>
-        <summary>Q5. What mango varieties are available?</summary>
-        <p>Javari, Muku, Banganapalli, Senthoora and Rumani. Availability is seasonal and confirmed by calling the farm owner.</p>
+      <details class="qa">
+        <summary>Q5. What mango varieties are available?<span class="icon">expand_more</span></summary>
+        <div class="answer">We grow five traditional varieties: Javari, Muku, Banganapalli, Senthoora, and Rumani. Availability is seasonal, so please call us to confirm what's ready.</div>
       </details>
-      <details>
-        <summary>Q6. How can I know the price of mangoes?</summary>
-        <p>Call the farm owner directly. Current prices are shared over the phone.</p>
+      <details class="qa">
+        <summary>Q6. How can I know the price of mangoes?<span class="icon">expand_more</span></summary>
+        <div class="answer">Prices depend on the variety, season, and quantity. Call the farm owner at 8072342492 to get the current prices.</div>
       </details>
-      <details>
-        <summary>Q7. How do I get the farm location?</summary>
-        <p>Call the farm owner directly, or use the contact details below to plan your visit.</p>
+      <details class="qa">
+        <summary>Q7. How do I get the farm location?<span class="icon">expand_more</span></summary>
+        <div class="answer">Call us at 8072342492 and we'll share the farm address and directions.</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- 11. Lead Generation / Contact Section -->
-<section class="contact" id="enquire">
-  <div class="wrap contact-grid">
-    <div class="contact-left">
-      <div class="sec-copy">
+<!-- 8. CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left">
         <h2>Your Mango Journey Starts Here!</h2>
         <p>Want to know about our mango varieties, availability, and prices? Leave your details, and our farm owner will contact you. You can also call us directly to plan your farm visit.</p>
-      </div>
-      <div class="contact-card">
-        <div class="info-row">
-          <span class="icon-box" style="background:var(--peach);color:var(--brown)"><svg class="ic"><use href="#i-phone"/></svg></span>
-          <div><small>Phone</small><a class="link" href="tel:+918072342492">+91 80723 42492</a></div>
-        </div>
-        <div class="info-row">
-          <span class="icon-box" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-pin"/></svg></span>
-          <div><small>Location</small><span class="val">[FARM LOCATION]</span></div>
-        </div>
-        <div class="info-row">
-          <span class="icon-box" style="background:#f8ffea;color:var(--green)"><svg class="ic"><use href="#i-clock"/></svg></span>
-          <div><small>Visiting hours</small><span class="val">[FARM VISITING HOURS]</span></div>
-        </div>
-        <div class="info-row">
-          <span class="icon-box" style="background:var(--peach);color:var(--brown)"><svg class="ic"><use href="#i-mail"/></svg></span>
-          <div><small>Email</small><a class="val link" href="mailto:nanatvforkids@gmail.com">nanatvforkids@gmail.com</a></div>
-        </div>
-        <div class="info-row">
-          <span class="icon-box" style="background:var(--sage);color:var(--green)"><svg class="ic"><use href="#i-insta"/></svg></span>
-          <div><small>Instagram</small><a class="val link" href="https://www.instagram.com/mango_buddyzz_/" target="_blank" rel="noopener">mango_buddyzz_</a></div>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon"><span class="icon">call</span></div>
+            <div><small>Call us</small><a href="tel:8072342492">8072342492</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><span class="icon">mail</span></div>
+            <div><small>Email us</small><a href="mailto:nanatvforkids@gmail.com">nanatvforkids@gmail.com</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><span class="icon">photo_camera</span></div>
+            <div><small>Instagram</small><a href="https://instagram.com/mango_buddyzz_" target="_blank" rel="noopener">@mango_buddyzz_</a></div>
+          </div>
         </div>
       </div>
-      <div><a class="btn" href="tel:+918072342492"><svg class="ic"><use href="#i-phone"/></svg>Call Farm Owner Directly</a></div>
-    </div>
 
-    <div class="contact-right">
-      <form data-sheet>
-        <div class="form-grid">
-          <div class="field">
-            <label for="c-name">Full Name *</label>
-            <input id="c-name" name="name" type="text" placeholder="Enter your full name" required>
+      <div class="contact-right">
+        <h3>Callback &amp; Visit Request</h3>
+        <p>Share your details and our farm owner will get back to you.</p>
+        <form class="lead-form" novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <label class="field">Full Name <span class="req">*</span>
+              <input type="text" name="name" placeholder="Enter your full name" required />
+            </label>
+            <label class="field">Mobile Number <span class="req">*</span>
+              <input type="tel" name="phone" placeholder="10-digit mobile number" required pattern="[0-9]{10}" inputmode="numeric" />
+            </label>
+            <label class="field">Email (optional)
+              <input type="email" name="email" placeholder="you@example.com" />
+            </label>
+            <label class="field">Preferred Visit Date <span class="req">*</span>
+              <input type="date" name="date" required />
+            </label>
+            <label class="field">Preferred Visit Time <span class="req">*</span>
+              <select name="time" required>
+                <option value="">Select a time</option>
+                <option>Morning (7:00 AM – 11:00 AM)</option>
+                <option>Afternoon (11:00 AM – 3:00 PM)</option>
+                <option>Evening (3:00 PM – 6:00 PM)</option>
+              </select>
+            </label>
           </div>
-          <div class="field">
-            <label for="c-phone">Mobile Number *</label>
-            <input id="c-phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" inputmode="numeric" required>
+          <div class="form-actions">
+            <button class="btn" type="submit" style="width:100%"><span class="icon">send</span>Request a callback</button>
+            <div class="form-msg" aria-live="polite"></div>
+            <p class="fine">We'll confirm your visit directly with the farm owner.</p>
           </div>
-          <div class="field">
-            <label for="c-qty">How Many Mangoes Do You Need?</label>
-            <input id="c-qty" name="quantity" type="text" placeholder="e.g. 5 kg, 1 dozen, or bulk crates">
-          </div>
-          <div class="field">
-            <label for="c-date">Preferred Farm Visit Date</label>
-            <input id="c-date" name="date" type="date">
-          </div>
-          <div class="field full">
-            <label for="c-msg">Message (Optional)</label>
-            <textarea id="c-msg" name="message" placeholder="Ask about seasonal varieties, bulk pricing, or directions..."></textarea>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button class="btn" type="submit"><svg class="ic"><use href="#i-phone"/></svg>Request a Call Back</button>
-          <small>Our team will contact you to discuss mango availability and farm visiting details.</small>
-          <p class="status" aria-live="polite"></p>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrMTIrFdzgLm3UuPmud4sbIgUI8SJo8nxTO5xiJgG7Z8ejorx1CiXAbTokZ12kpcj8/exec";
+<footer>
+  <p><strong>Mango Buddyzz</strong> · Fresh mangoes, straight from our farm.</p>
+  <p style="margin-top:8px">© 2026 Mango Buddyzz. All rights reserved.</p>
+</footer>
 
-  function setStatus(form, message, type) {
-    const el = form.querySelector(".status");
-    if (!el) return;
-    el.textContent = message;
-    el.className = "status " + (type || "");
+<script>
+  // Google Apps Script endpoint (Code.gs deployed as a Web app)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGTrPgDhrBI2kd63BnxsxDVh91f5vLkh9BmKqGotTiriOaUtY74KS9trsclv2ffgbk/exec";
+
+  function setMessage(form, text, ok) {
+    const msg = form.querySelector(".form-msg");
+    msg.textContent = text;
+    msg.className = "form-msg " + (ok ? "ok" : "err");
   }
-  function showSuccess(form) {
-    setStatus(form, "Thank you! We have received your request. Our farm owner will contact you.", "ok");
-    form.reset();
-  }
-  function showError(form) {
-    setStatus(form, "Sorry, something went wrong. Please try again or call us directly.", "err");
-  }
-  function submitToSheet(form) {
-    const data = new FormData(form);
-    const name = (data.get("name") || "").trim();
-    const phone = (data.get("phone") || "").trim();
-    const email = "";
-    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
-    const button = form.querySelector("button[type=submit]");
-    if (button) button.disabled = true;
-    setStatus(form, "Sending…", "");
+
+  function submitLead(form) {
+    const name = form.querySelector('[name="name"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const date = form.querySelector('[name="date"]').value;
+    const time = form.querySelector('[name="time"]').value;
+
+    if (!name || !/^[0-9]{10}$/.test(phone)) {
+      setMessage(form, "Please enter your name and a 10-digit phone number.", false);
+      return;
+    }
+    if (!date || !time) {
+      setMessage(form, "Please choose a visit date and time.", false);
+      return;
+    }
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone, date, time });
+    setMessage(form, "Sending…", true);
+
     fetch(url, { method: "GET", mode: "no-cors" })
       .then(() => showSuccess(form))
-      .catch(() => showError(form))
-      .finally(() => { if (button) button.disabled = false; });
+      .catch(() => showError(form));
   }
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("form[data-sheet]").forEach(form => {
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        submitToSheet(form);
-      });
+
+  function showSuccess(form) {
+    setMessage(form, "Thank you! We'll be in touch soon.", true);
+    form.reset();
+  }
+
+  function showError(form) {
+    setMessage(form, "Something went wrong. Please call 8072342492.", false);
+  }
+
+  // Varieties carousel: swipe on phones, arrows on desktop (arrows are hidden on phones)
+
+  document.querySelectorAll("form.lead-form").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitLead(form);
     });
   });
-</script>
-<script>
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const root = document.documentElement;
-  const fine = window.matchMedia('(pointer: fine)').matches;
-  let px = 0, py = 0, sy = 0, queued = false;
-
-  function paint() {
-    queued = false;
-    root.style.setProperty('--px', px.toFixed(3));
-    root.style.setProperty('--py', py.toFixed(3));
-    root.style.setProperty('--sy', sy.toFixed(3));
-  }
-  function queue() {
-    if (!queued) { queued = true; requestAnimationFrame(paint); }
-  }
-  if (fine) {
-    window.addEventListener('pointermove', e => {
-      px = (e.clientX / window.innerWidth) * 2 - 1;
-      py = (e.clientY / window.innerHeight) * 2 - 1;
-      queue();
-    }, { passive: true });
-  }
-  window.addEventListener('scroll', () => {
-    sy = Math.min(window.scrollY / 800, 1);
-    queue();
-  }, { passive: true });
-  queue();
-})();
 </script>
 </body>
 </html>
